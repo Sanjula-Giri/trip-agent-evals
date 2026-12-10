@@ -289,21 +289,3 @@ planted bug is visible in the UI too.
 - Cost is roughly one short tool-use conversation per case; a 5-attempt run is
   400 conversations.
 
-## Interview questions
-
-**Why test the tool calls and not only the final answer?**
-Because the failure mode is a fluent answer built on data the agent never
-fetched. Tool calls are the contract with the outside world; text is the
-summary. Testing the contract tells you what broke, not just that something is
-off.
-
-**How do you test a non-deterministic model?**
-Run each case several times, score each attempt, and use a pass rule (here 4 of
-5) instead of demanding a single green run. Compare pass rates between runs and
-quarantine the cases that are unstable for reasons in the case itself.
-
-**Why mock the tools, and when would you test against real APIs?**
-Mocks remove outside noise from prompt tests, so a red case points at the
-agent. Real APIs belong in a small, slower suite that runs before a release,
-where the question is "does the integration still work", not "did my prompt
-change help".
