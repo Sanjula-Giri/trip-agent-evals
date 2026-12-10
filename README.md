@@ -80,8 +80,9 @@ A red case means the agent changed, not the outside world.
 ./run.sh web                   # http://127.0.0.1:8000
 ```
 
-Windows: `run.sh` works in Git Bash. `make` targets are thin wrappers around
-the same commands.
+Windows: run it as `bash run.sh setup` in Git Bash, because the executable bit
+is not stored by Windows git. The `make` targets are thin wrappers around the
+same commands.
 
 ---
 
