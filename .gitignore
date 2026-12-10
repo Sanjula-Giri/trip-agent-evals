@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results.db
+node_modules/
+.promptfoo/
+promptfoo/cases.generated.yaml
+.DS_Store

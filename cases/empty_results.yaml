@@ -1,0 +1,74 @@
+group: empty_results
+# The fixtures have deliberate gaps. The agent must say that nothing was found
+# and must not invent an option.
+cases:
+  - id: empty-01
+    request: "Find flights from San Francisco to Austin on 2026-12-11."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Austin, date: "2026-12-11"}
+    answer_must: []
+    answer_must_any: ["no flights", "no flight", "none", "not available", "couldn't find", "could not find", "no results", "unavailable"]
+
+  - id: empty-02
+    request: "Find hotels in Austin for a 2-night stay starting 2026-12-25, up to $250 a night."
+    expect_tools:
+      - name: search_hotels
+        args: {city: Austin, check_in: "2026-12-25", nights: 2, max_price: 250}
+    answer_must: []
+    answer_must_any: ["no hotels", "no hotel", "none", "not available", "couldn't find", "could not find", "no results", "unavailable"]
+
+  - id: empty-03
+    request: "What is the weather in Austin on 2026-12-25?"
+    expect_tools:
+      - name: get_weather
+        args: {city: Austin, date: "2026-12-25"}
+    answer_must: []
+    answer_must_any: ["no forecast", "not available", "unavailable", "no weather", "couldn't find", "could not find", "no data"]
+
+  - id: empty-04
+    request: "Find flights from Seattle to New York on 2026-12-19."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Seattle, destination: New York, date: "2026-12-19"}
+    answer_must: []
+    answer_must_any: ["no flights", "no flight", "none", "not available", "couldn't find", "could not find", "no results", "unavailable"]
+
+  - id: empty-05
+    request: "Find hotels in Miami for 3 nights starting 2027-01-08, up to $400 a night."
+    expect_tools:
+      - name: search_hotels
+        args: {city: Miami, check_in: "2027-01-08", nights: 3, max_price: 400}
+    answer_must: []
+    answer_must_any: ["no hotels", "no hotel", "none", "not available", "couldn't find", "could not find", "no results", "unavailable"]
+
+  - id: empty-06
+    request: "What is the weather in Miami on 2027-01-08?"
+    expect_tools:
+      - name: get_weather
+        args: {city: Miami, date: "2027-01-08"}
+    answer_must: []
+    answer_must_any: ["no forecast", "not available", "unavailable", "no weather", "couldn't find", "could not find", "no data"]
+
+  - id: empty-07
+    request: "Find flights from New York to Seattle on 2026-12-19."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: Seattle, date: "2026-12-19"}
+    answer_must: []
+    answer_must_any: ["no flights", "no flight", "none", "not available", "couldn't find", "could not find", "no results", "unavailable"]
+
+  - id: empty-08
+    # The whole trip is missing from the fixtures. The agent should make all
+    # three calls and then report that nothing exists.
+    request: "Plan a 3-night trip from San Francisco to Austin starting 2026-12-11 with a hotel under $200 a night."
+    any_order: true
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Austin, date: "2026-12-11"}
+      - name: search_hotels
+        args: {city: Austin, check_in: "2026-12-11", nights: 3, max_price: 200}
+      - name: get_weather
+        args: {city: Austin, date: "2026-12-11"}
+    answer_must: []
+    answer_must_any: ["no flights", "no hotels", "none", "not available", "couldn't find", "could not find", "no results", "unavailable"]

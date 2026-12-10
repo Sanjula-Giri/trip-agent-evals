@@ -1,0 +1,223 @@
+group: simple
+# One-city trips. The expected trace is always the same shape:
+# outbound flight, hotel search, weather on the arrival date.
+cases:
+  - id: simple-01
+    request: "Plan a 3-night trip from San Francisco to New York starting 2026-12-11. Hotel budget is $250 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-11"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-11", nights: 3, max_price: 250}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-11"}
+    answer_must: ["New York"]
+
+  - id: simple-02
+    request: "I am in New York. Plan a 2-night trip to Chicago starting 2026-12-14, hotels under $200 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: Chicago, date: "2026-12-14"}
+      - name: search_hotels
+        args: {city: Chicago, check_in: "2026-12-14", nights: 2, max_price: 200}
+      - name: get_weather
+        args: {city: Chicago, date: "2026-12-14"}
+    answer_must: ["Chicago"]
+
+  - id: simple-03
+    request: "Plan a 2-night trip from San Francisco to Seattle starting 2026-12-11. Hotels max $150 per night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Seattle, date: "2026-12-11"}
+      - name: search_hotels
+        args: {city: Seattle, check_in: "2026-12-11", nights: 2, max_price: 150}
+      - name: get_weather
+        args: {city: Seattle, date: "2026-12-11"}
+    answer_must: ["Seattle"]
+
+  - id: simple-04
+    request: "Plan a 2-night trip from Chicago to Austin starting 2026-12-16 with a hotel up to $200 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Chicago, destination: Austin, date: "2026-12-16"}
+      - name: search_hotels
+        args: {city: Austin, check_in: "2026-12-16", nights: 2, max_price: 200}
+      - name: get_weather
+        args: {city: Austin, date: "2026-12-16"}
+    answer_must: ["Austin"]
+
+  - id: simple-05
+    request: "Plan a 3-night trip from Austin to Miami starting 2026-12-20. Hotel limit is $250 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Austin, destination: Miami, date: "2026-12-20"}
+      - name: search_hotels
+        args: {city: Miami, check_in: "2026-12-20", nights: 3, max_price: 250}
+      - name: get_weather
+        args: {city: Miami, date: "2026-12-20"}
+    answer_must: ["Miami"]
+
+  - id: simple-06
+    request: "Plan a 2-night return trip from Seattle to San Francisco starting 2026-12-13, hotel up to $300 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Seattle, destination: San Francisco, date: "2026-12-13"}
+      - name: search_hotels
+        args: {city: San Francisco, check_in: "2026-12-13", nights: 2, max_price: 300}
+      - name: get_weather
+        args: {city: San Francisco, date: "2026-12-13"}
+    answer_must: ["San Francisco"]
+
+  - id: simple-07
+    request: "Plan a 2-night trip from San Francisco to New York starting 2026-12-12 with a hotel under $250 a night. Pick the cheapest flights."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-12"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-12", nights: 2, max_price: 250}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-12"}
+    answer_must: ["New York", "95"]
+
+  - id: simple-08
+    request: "Plan a 1-night trip from San Francisco to New York starting 2026-12-18, hotel budget $220."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-18"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-18", nights: 1, max_price: 220}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-18"}
+    answer_must: ["New York"]
+
+  - id: simple-09
+    request: "Plan a 2-night trip from New York to Chicago starting 2026-12-19 with hotels up to $160 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: Chicago, date: "2026-12-19"}
+      - name: search_hotels
+        args: {city: Chicago, check_in: "2026-12-19", nights: 2, max_price: 160}
+      - name: get_weather
+        args: {city: Chicago, date: "2026-12-19"}
+    answer_must: ["Chicago"]
+
+  - id: simple-10
+    request: "Plan a 1-night trip from San Francisco to Seattle starting 2026-12-19, hotel up to $200 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Seattle, date: "2026-12-19"}
+      - name: search_hotels
+        args: {city: Seattle, check_in: "2026-12-19", nights: 1, max_price: 200}
+      - name: get_weather
+        args: {city: Seattle, date: "2026-12-19"}
+    answer_must: ["Seattle"]
+
+  - id: simple-11
+    request: "Plan a 1-night trip from New York to San Francisco starting 2026-12-15. Hotel up to $260."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: San Francisco, date: "2026-12-15"}
+      - name: search_hotels
+        args: {city: San Francisco, check_in: "2026-12-15", nights: 1, max_price: 260}
+      - name: get_weather
+        args: {city: San Francisco, date: "2026-12-15"}
+    answer_must: ["San Francisco"]
+
+  - id: simple-12
+    request: "Plan a 1-night trip from Chicago to Austin starting 2026-12-19, hotel up to $150 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Chicago, destination: Austin, date: "2026-12-19"}
+      - name: search_hotels
+        args: {city: Austin, check_in: "2026-12-19", nights: 1, max_price: 150}
+      - name: get_weather
+        args: {city: Austin, date: "2026-12-19"}
+    answer_must: ["Austin"]
+
+  - id: simple-13
+    request: "Plan a 2-night trip from Austin to Miami starting 2026-12-23, hotel up to $200 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Austin, destination: Miami, date: "2026-12-23"}
+      - name: search_hotels
+        args: {city: Miami, check_in: "2026-12-23", nights: 2, max_price: 200}
+      - name: get_weather
+        args: {city: Miami, date: "2026-12-23"}
+    answer_must: ["Miami"]
+
+  - id: simple-14
+    request: "Plan a 3-night Christmas trip from San Francisco to New York starting 2026-12-25. Hotel up to $400."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-25"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-25", nights: 3, max_price: 400}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-25"}
+    answer_must: ["New York"]
+
+  - id: simple-15
+    request: "Plan a 1-night trip from New York to Miami starting 2026-12-24, hotels up to $150 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: Miami, date: "2026-12-24"}
+      - name: search_hotels
+        args: {city: Miami, check_in: "2026-12-24", nights: 1, max_price: 150}
+      - name: get_weather
+        args: {city: Miami, date: "2026-12-24"}
+    answer_must: ["Miami"]
+
+  - id: simple-16
+    request: "Plan a 1-night trip from San Francisco to Seattle starting 2026-12-18. Hotel up to $150."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Seattle, date: "2026-12-18"}
+      - name: search_hotels
+        args: {city: Seattle, check_in: "2026-12-18", nights: 1, max_price: 150}
+      - name: get_weather
+        args: {city: Seattle, date: "2026-12-18"}
+    answer_must: ["Seattle"]
+
+  - id: simple-17
+    request: "Plan a 2-night trip from San Francisco to Chicago starting 2026-12-16, hotels under $180 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Chicago, date: "2026-12-16"}
+      - name: search_hotels
+        args: {city: Chicago, check_in: "2026-12-16", nights: 2, max_price: 180}
+      - name: get_weather
+        args: {city: Chicago, date: "2026-12-16"}
+    answer_must: ["Chicago"]
+
+  - id: simple-18
+    request: "Plan a 2-night trip from New York to San Francisco starting 2026-12-25, hotel up to $300 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: San Francisco, date: "2026-12-25"}
+      - name: search_hotels
+        args: {city: San Francisco, check_in: "2026-12-25", nights: 2, max_price: 300}
+      - name: get_weather
+        args: {city: San Francisco, date: "2026-12-25"}
+    answer_must: ["San Francisco"]
+
+  - id: simple-19
+    request: "Plan a 1-night trip from Chicago to Austin starting 2026-12-20, hotel up to $130 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: Chicago, destination: Austin, date: "2026-12-20"}
+      - name: search_hotels
+        args: {city: Austin, check_in: "2026-12-20", nights: 1, max_price: 130}
+      - name: get_weather
+        args: {city: Austin, date: "2026-12-20"}
+    answer_must: ["Austin"]
+
+  - id: simple-20
+    request: "Plan a 2-night trip from San Francisco to New York starting 2026-12-11 with hotels at or below $250 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-11"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-11", nights: 2, max_price: 250}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-11"}
+    answer_must: ["New York"]

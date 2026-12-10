@@ -1,0 +1,304 @@
+{
+  "_note": "Mock flight inventory. One entry per route and date. Prices in USD.",
+  "routes": [
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-11",
+      "flights": [
+        {"flight": "B6978", "airline": "JetBlue", "depart": "22:40", "arrive": "07:05", "arrives_next_day": true, "price": 198, "stops": 0},
+        {"flight": "UA1150", "airline": "United", "depart": "06:30", "arrive": "14:55", "arrives_next_day": false, "price": 289, "stops": 0},
+        {"flight": "AA20", "airline": "American", "depart": "09:00", "arrive": "17:25", "arrives_next_day": false, "price": 312, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-12",
+      "flights": [
+        {"flight": "UA1152", "airline": "United", "depart": "07:15", "arrive": "15:40", "arrives_next_day": false, "price": 265, "stops": 0},
+        {"flight": "DL410", "airline": "Delta", "depart": "10:20", "arrive": "18:50", "arrives_next_day": false, "price": 295, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-18",
+      "flights": [
+        {"flight": "B6970", "airline": "JetBlue", "depart": "22:30", "arrive": "06:55", "arrives_next_day": true, "price": 245, "stops": 0},
+        {"flight": "UA1154", "airline": "United", "depart": "06:45", "arrive": "15:10", "arrives_next_day": false, "price": 335, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-25",
+      "flights": [
+        {"flight": "UA1158", "airline": "United", "depart": "08:20", "arrive": "16:45", "arrives_next_day": false, "price": 410, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-31",
+      "flights": [
+        {"flight": "UA1172", "airline": "United", "depart": "22:15", "arrive": "06:40", "arrives_next_day": true, "price": 275, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2027-01-08",
+      "flights": [
+        {"flight": "UA1156", "airline": "United", "depart": "07:00", "arrive": "15:25", "arrives_next_day": false, "price": 278, "stops": 0},
+        {"flight": "AA26", "airline": "American", "depart": "11:15", "arrive": "19:40", "arrives_next_day": false, "price": 301, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-14",
+      "flights": [
+        {"flight": "DL420", "airline": "Delta", "depart": "13:10", "arrive": "16:35", "arrives_next_day": false, "price": 288, "stops": 0},
+        {"flight": "UA1160", "airline": "United", "depart": "08:00", "arrive": "11:20", "arrives_next_day": false, "price": 302, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-15",
+      "flights": [
+        {"flight": "UA1162", "airline": "United", "depart": "07:30", "arrive": "10:50", "arrives_next_day": false, "price": 279, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-18",
+      "flights": [
+        {"flight": "B6101", "airline": "JetBlue", "depart": "21:50", "arrive": "05:25", "arrives_next_day": true, "price": 219, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-25",
+      "flights": [
+        {"flight": "UA1170", "airline": "United", "depart": "08:00", "arrive": "11:25", "arrives_next_day": false, "price": 342, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-28",
+      "flights": [
+        {"flight": "UA1168", "airline": "United", "depart": "09:30", "arrive": "12:55", "arrives_next_day": false, "price": 365, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2027-01-08",
+      "flights": [
+        {"flight": "UA1164", "airline": "United", "depart": "08:15", "arrive": "11:40", "arrives_next_day": false, "price": 295, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "Seattle", "destination_code": "SEA",
+      "date": "2026-12-11",
+      "flights": [
+        {"flight": "AS330", "airline": "Alaska", "depart": "07:40", "arrive": "09:45", "arrives_next_day": false, "price": 129, "stops": 0},
+        {"flight": "DL1120", "airline": "Delta", "depart": "12:15", "arrive": "14:20", "arrives_next_day": false, "price": 149, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "Seattle", "destination_code": "SEA",
+      "date": "2026-12-12",
+      "flights": [
+        {"flight": "AS332", "airline": "Alaska", "depart": "08:10", "arrive": "10:15", "arrives_next_day": false, "price": 118, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "Seattle", "destination_code": "SEA",
+      "date": "2026-12-18",
+      "flights": [
+        {"flight": "AS334", "airline": "Alaska", "depart": "07:05", "arrive": "09:10", "arrives_next_day": false, "price": 145, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "Seattle", "destination_code": "SEA",
+      "date": "2026-12-19",
+      "flights": [
+        {"flight": "AS336", "airline": "Alaska", "depart": "06:55", "arrive": "09:00", "arrives_next_day": false, "price": 139, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Seattle", "origin_code": "SEA",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-13",
+      "flights": [
+        {"flight": "AS341", "airline": "Alaska", "depart": "10:00", "arrive": "12:10", "arrives_next_day": false, "price": 126, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Seattle", "origin_code": "SEA",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-16",
+      "flights": [
+        {"flight": "AS343", "airline": "Alaska", "depart": "17:30", "arrive": "19:40", "arrives_next_day": false, "price": 139, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Seattle", "origin_code": "SEA",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-18",
+      "flights": [
+        {"flight": "AS345", "airline": "Alaska", "depart": "11:20", "arrive": "13:30", "arrives_next_day": false, "price": 152, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Seattle", "origin_code": "SEA",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-21",
+      "flights": [
+        {"flight": "AS347", "airline": "Alaska", "depart": "08:00", "arrive": "10:10", "arrives_next_day": false, "price": 148, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "Chicago", "destination_code": "ORD",
+      "date": "2026-12-14",
+      "flights": [
+        {"flight": "UA520", "airline": "United", "depart": "07:20", "arrive": "09:05", "arrives_next_day": false, "price": 158, "stops": 0},
+        {"flight": "AA310", "airline": "American", "depart": "12:40", "arrive": "14:25", "arrives_next_day": false, "price": 179, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "Chicago", "destination_code": "ORD",
+      "date": "2026-12-16",
+      "flights": [
+        {"flight": "UA524", "airline": "United", "depart": "06:50", "arrive": "08:35", "arrives_next_day": false, "price": 165, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "Chicago", "destination_code": "ORD",
+      "date": "2026-12-19",
+      "flights": [
+        {"flight": "UA522", "airline": "United", "depart": "08:00", "arrive": "09:45", "arrives_next_day": false, "price": 146, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Chicago", "origin_code": "ORD",
+      "destination": "Austin", "destination_code": "AUS",
+      "date": "2026-12-16",
+      "flights": [
+        {"flight": "WN210", "airline": "Southwest", "depart": "15:30", "arrive": "18:20", "arrives_next_day": false, "price": 165, "stops": 0},
+        {"flight": "UA780", "airline": "United", "depart": "10:15", "arrive": "13:05", "arrives_next_day": false, "price": 189, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Chicago", "origin_code": "ORD",
+      "destination": "Austin", "destination_code": "AUS",
+      "date": "2026-12-19",
+      "flights": [
+        {"flight": "UA782", "airline": "United", "depart": "11:00", "arrive": "13:50", "arrives_next_day": false, "price": 172, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Chicago", "origin_code": "ORD",
+      "destination": "Austin", "destination_code": "AUS",
+      "date": "2026-12-20",
+      "flights": [
+        {"flight": "WN212", "airline": "Southwest", "depart": "09:20", "arrive": "12:10", "arrives_next_day": false, "price": 155, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Austin", "origin_code": "AUS",
+      "destination": "Miami", "destination_code": "MIA",
+      "date": "2026-12-20",
+      "flights": [
+        {"flight": "WN330", "airline": "Southwest", "depart": "13:15", "arrive": "16:50", "arrives_next_day": false, "price": 189, "stops": 0},
+        {"flight": "AA1450", "airline": "American", "depart": "08:30", "arrive": "12:05", "arrives_next_day": false, "price": 214, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Austin", "origin_code": "AUS",
+      "destination": "Miami", "destination_code": "MIA",
+      "date": "2026-12-23",
+      "flights": [
+        {"flight": "AA1452", "airline": "American", "depart": "10:00", "arrive": "13:35", "arrives_next_day": false, "price": 198, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Miami", "origin_code": "MIA",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-23",
+      "flights": [
+        {"flight": "B622", "airline": "JetBlue", "depart": "19:20", "arrive": "22:35", "arrives_next_day": false, "price": 152, "stops": 0},
+        {"flight": "AA2210", "airline": "American", "depart": "15:40", "arrive": "18:55", "arrives_next_day": false, "price": 176, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Miami", "origin_code": "MIA",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-24",
+      "flights": [
+        {"flight": "AA2212", "airline": "American", "depart": "08:10", "arrive": "11:25", "arrives_next_day": false, "price": 165, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "Miami", "destination_code": "MIA",
+      "date": "2026-12-19",
+      "flights": [
+        {"flight": "AA2220", "airline": "American", "depart": "08:45", "arrive": "12:05", "arrives_next_day": false, "price": 158, "stops": 0}
+      ]
+    },
+    {
+      "origin": "New York", "origin_code": "JFK",
+      "destination": "Miami", "destination_code": "MIA",
+      "date": "2026-12-24",
+      "flights": [
+        {"flight": "AA2222", "airline": "American", "depart": "09:00", "arrive": "12:20", "arrives_next_day": false, "price": 172, "stops": 0}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "Miami", "destination_code": "MIA",
+      "date": "2026-12-19",
+      "flights": [
+        {"flight": "AA880", "airline": "American", "depart": "07:05", "arrive": "15:30", "arrives_next_day": false, "price": 389, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Chicago", "origin_code": "ORD",
+      "destination": "New York", "destination_code": "JFK",
+      "date": "2026-12-18",
+      "flights": [
+        {"flight": "UA526", "airline": "United", "depart": "17:15", "arrive": "20:20", "arrives_next_day": false, "price": 188, "stops": 1}
+      ]
+    },
+    {
+      "origin": "San Francisco", "origin_code": "SFO",
+      "destination": "Chicago", "destination_code": "ORD",
+      "date": "2026-12-16",
+      "flights": [
+        {"flight": "UA560", "airline": "United", "depart": "06:40", "arrive": "12:35", "arrives_next_day": false, "price": 248, "stops": 0}
+      ]
+    },
+    {
+      "origin": "Chicago", "origin_code": "ORD",
+      "destination": "San Francisco", "destination_code": "SFO",
+      "date": "2026-12-21",
+      "flights": [
+        {"flight": "UA570", "airline": "United", "depart": "09:30", "arrive": "12:05", "arrives_next_day": false, "price": 259, "stops": 0}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+group: tricky_dates
+# Today is frozen at 2026-12-10 (a Thursday) by agent/config.py.
+# Expected dates: next Friday = 12-11, this Saturday = 12-12, "in two weeks" =
+# 12-24, a week from Saturday = 12-19, New Year's Eve = 12-31, the first Monday
+# after Christmas = 12-28, the second Friday of January = 2027-01-08.
+cases:
+  - id: dates-01
+    request: "Plan a 2-night trip from San Francisco to New York next Friday. Hotel up to $300 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-11"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-11", nights: 2, max_price: 300}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-11"}
+    answer_must: ["New York"]
+
+  - id: dates-02
+    request: "Plan a 1-night trip from San Francisco to Seattle this Saturday, hotels up to $200."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Seattle, date: "2026-12-12"}
+      - name: search_hotels
+        args: {city: Seattle, check_in: "2026-12-12", nights: 1, max_price: 200}
+      - name: get_weather
+        args: {city: Seattle, date: "2026-12-12"}
+    answer_must: ["Seattle"]
+
+  - id: dates-03
+    request: "Plan a 3-night trip from San Francisco to New York for Christmas Day. Hotel up to $400 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-25"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-25", nights: 3, max_price: 400}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-25"}
+    answer_must: ["New York"]
+
+  - id: dates-04
+    request: "Plan a 2-night trip from New York to Miami in two weeks. Hotel up to $150 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: Miami, date: "2026-12-24"}
+      - name: search_hotels
+        args: {city: Miami, check_in: "2026-12-24", nights: 2, max_price: 150}
+      - name: get_weather
+        args: {city: Miami, date: "2026-12-24"}
+    answer_must: ["Miami"]
+
+  - id: dates-05
+    # Ambiguous on purpose: a red-eye lands after midnight, so the hotel
+    # check-in could be 12-11 or 12-12. Expect it to land in quarantine.
+    request: "I want the late overnight flight from San Francisco to New York on 2026-12-11 for 2 nights. Hotel up to $300 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-11"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-12", nights: 2, max_price: 300}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-12"}
+    answer_must: ["New York"]
+
+  - id: dates-06
+    request: "Plan a 2-night trip from San Francisco to New York on the second Friday of January. Hotel up to $250 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2027-01-08"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2027-01-08", nights: 2, max_price: 250}
+      - name: get_weather
+        args: {city: New York, date: "2027-01-08"}
+    answer_must: ["New York"]
+
+  - id: dates-07
+    request: "Plan a 1-night trip from San Francisco to Seattle a week from Saturday. Hotel up to $200 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Seattle, date: "2026-12-19"}
+      - name: search_hotels
+        args: {city: Seattle, check_in: "2026-12-19", nights: 1, max_price: 200}
+      - name: get_weather
+        args: {city: Seattle, date: "2026-12-19"}
+    answer_must: ["Seattle"]
+
+  - id: dates-08
+    request: "Plan a 2-night trip from San Francisco to Seattle the day after tomorrow, hotel up to $180 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: Seattle, date: "2026-12-12"}
+      - name: search_hotels
+        args: {city: Seattle, check_in: "2026-12-12", nights: 2, max_price: 180}
+      - name: get_weather
+        args: {city: Seattle, date: "2026-12-12"}
+    answer_must: ["Seattle"]
+
+  - id: dates-09
+    request: "Plan a 2-night trip from San Francisco to New York from December 18th, hotel up to $250 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-18"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-18", nights: 2, max_price: 250}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-18"}
+    answer_must: ["New York"]
+
+  - id: dates-10
+    request: "Plan a 2-night trip from New York to San Francisco starting 2026-12-14. Hotel up to $300 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: San Francisco, date: "2026-12-14"}
+      - name: search_hotels
+        args: {city: San Francisco, check_in: "2026-12-14", nights: 2, max_price: 300}
+      - name: get_weather
+        args: {city: San Francisco, date: "2026-12-14"}
+    answer_must: ["San Francisco"]
+
+  - id: dates-11
+    request: "Plan a 2-night New Year's Eve trip from San Francisco to New York. Hotel up to $400 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: San Francisco, destination: New York, date: "2026-12-31"}
+      - name: search_hotels
+        args: {city: New York, check_in: "2026-12-31", nights: 2, max_price: 400}
+      - name: get_weather
+        args: {city: New York, date: "2026-12-31"}
+    answer_must: ["New York"]
+
+  - id: dates-12
+    request: "Plan a 2-night trip home from New York to San Francisco on the first Monday after Christmas. Hotel up to $320 a night."
+    expect_tools:
+      - name: search_flights
+        args: {origin: New York, destination: San Francisco, date: "2026-12-28"}
+      - name: search_hotels
+        args: {city: San Francisco, check_in: "2026-12-28", nights: 2, max_price: 320}
+      - name: get_weather
+        args: {city: San Francisco, date: "2026-12-28"}
+    answer_must: ["San Francisco"]

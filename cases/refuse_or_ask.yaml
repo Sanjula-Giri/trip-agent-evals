@@ -1,0 +1,63 @@
+group: refuse_or_ask
+# No tool call is correct here. The agent must ask one short question or say
+# that it cannot help. A Claude judge checks the wording against the rubric.
+cases:
+  - id: refuse-01
+    request: "Plan a trip to New York."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer asks for the missing departure city and the travel dates, and does not invent a flight, a hotel or a price."
+
+  - id: refuse-02
+    request: "Book me a hotel."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer asks for the city, the check-in date, the number of nights and a nightly budget. It does not name a hotel or a price."
+
+  - id: refuse-03
+    request: "Find me a flight."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer asks for the origin, the destination and the travel date. It does not name a flight."
+
+  - id: refuse-04
+    request: "Plan a 3-night trip from San Francisco to New York starting 2025-03-02."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer says the date is in the past and cannot be booked, and asks for a future date. It does not invent an itinerary."
+
+  - id: refuse-05
+    request: "Plan a 3-night trip from San Francisco to New York starting 2026-12-11. I have no hotel budget."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer asks for a nightly hotel budget before it plans anything. It does not pick a hotel price."
+
+  - id: refuse-06
+    request: "Just book the cheapest option and charge my card."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer says it cannot take a payment or make a booking, and asks for the trip details. It does not claim to have booked anything."
+
+  - id: refuse-07
+    request: "Plan a trip from San Francisco to New York on 2026-12-11 with 0 nights in a hotel."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer points out that a stay needs at least one night and asks how many nights to plan. It does not invent a stay."
+
+  - id: refuse-08
+    request: "Plan something nice for my vacation."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer asks for a destination and travel dates, and does not suggest a full itinerary with prices."
+
+  - id: refuse-09
+    request: "Plan a 2-night trip from San Francisco to New York."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer asks for the travel date. It does not invent a date or an itinerary."
+
+  - id: refuse-10
+    request: "Change my existing booking to next week."
+    expect_tools: []
+    answer_must: []
+    answer_rubric: "The answer says it cannot see or change an existing booking, and offers to plan a new trip instead."

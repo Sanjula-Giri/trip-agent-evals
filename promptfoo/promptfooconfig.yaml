@@ -1,0 +1,21 @@
+description: Trip-planning agent, gradient on the tool-call trace
+
+prompts:
+  - file://prompt.txt
+
+providers:
+  - id: python:provider.py
+    label: trip-agent
+
+tests: file://cases.generated.yaml
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: JSON.parse(output).passed === true
+    - type: javascript
+      value: JSON.parse(output).tools_ok === true
+    - type: javascript
+      value: JSON.parse(output).args_ok === true
+    - type: javascript
+      value: JSON.parse(output).answer_ok === true

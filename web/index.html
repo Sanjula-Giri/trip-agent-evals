@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip-planning agent</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8883; --accent: #2f6f4f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 system-ui, sans-serif; padding: 2rem 1rem; }
+    main { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+    p.hint { margin: 0 0 1.5rem; opacity: .7; }
+    form { display: flex; gap: .5rem; }
+    textarea { flex: 1; min-height: 3.5rem; padding: .6rem; font: inherit;
+               border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+    button { padding: .6rem 1.1rem; font: inherit; border: 0; border-radius: 8px;
+             background: var(--accent); color: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: progress; }
+    .grid { display: grid; gap: 1rem; margin-top: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 800px) { .grid { grid-template-columns: 1.1fr .9fr; } }
+    section { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+    h2 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+         opacity: .6; margin: 0 0 .75rem; }
+    pre { white-space: pre-wrap; margin: 0; font-size: .85rem; }
+    ol { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
+    li { margin-bottom: .5rem; }
+    code { font-size: .85em; background: #8881; padding: .1em .35em; border-radius: 4px; }
+    .empty { opacity: .5; font-size: .9rem; }
+    .err { color: #b3261e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Trip-planning agent</h1>
+  <p class="hint">Ask for a trip. The page shows the tool-call trace, not only the answer.</p>
+
+  <form id="ask">
+    <textarea id="message" placeholder="Plan a 3-night trip from San Francisco to New York starting 2026-12-11. Hotel up to $250 a night."></textarea>
+    <button id="send" type="submit">Plan</button>
+  </form>
+
+  <div class="grid">
+    <section>
+      <h2>Answer</h2>
+      <div id="answer" class="empty">Nothing yet.</div>
+    </section>
+    <section>
+      <h2>Tool-call trace</h2>
+      <div id="trace" class="empty">Nothing yet.</div>
+    </section>
+  </div>
+</main>
+
+<script>
+const form = document.getElementById('ask');
+const message = document.getElementById('message');
+const answer = document.getElementById('answer');
+const trace = document.getElementById('trace');
+const send = document.getElementById('send');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const text = message.value.trim();
+  if (!text) return;
+  send.disabled = true;
+  answer.className = 'empty';
+  answer.textContent = 'Thinking...';
+  trace.className = 'empty';
+  trace.textContent = 'Waiting...';
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'request failed');
+
+    answer.className = '';
+    answer.innerHTML = '<pre></pre>';
+    answer.querySelector('pre').textContent = data.answer || '(no answer)';
+
+    trace.className = '';
+    if (!data.tool_calls.length) {
+      trace.innerHTML = '<p class="empty">No tool calls.</p>';
+    } else {
+      const list = document.createElement('ol');
+      for (const call of data.tool_calls) {
+        const item = document.createElement('li');
+        const label = document.createElement('code');
+        label.textContent = call.name;
+        item.appendChild(label);
+        item.append(' ' + JSON.stringify(call.args));
+        if (call.error) {
+          const bad = document.createElement('div');
+          bad.className = 'err';
+          bad.textContent = 'error: ' + call.error;
+          item.appendChild(bad);
+        } else if (call.count !== undefined && call.count !== null) {
+          const meta = document.createElement('div');
+          meta.className = 'empty';
+          meta.textContent = call.count + ' result(s)';
+          item.appendChild(meta);
+        }
+        list.appendChild(item);
+      }
+      trace.replaceChildren(list);
+      const footer = document.createElement('p');
+      footer.className = 'empty';
+      footer.textContent = `${data.model} · prompt ${data.prompt} · ${data.turns} turn(s)`;
+      trace.appendChild(footer);
+    }
+  } catch (error) {
+    answer.className = 'err';
+    answer.textContent = error.message;
+    trace.className = 'empty';
+    trace.textContent = 'Nothing yet.';
+  } finally {
+    send.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

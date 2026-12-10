@@ -1,0 +1,5 @@
+# Cases that are not reliable enough to gate a change.
+# One entry per case, with the reason. Remove an entry when the case is fixed.
+quarantined: []
+# - case_id: dates-05
+#   reason: Red-eye arrival makes the hotel check-in date genuinely ambiguous.
