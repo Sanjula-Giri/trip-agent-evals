@@ -18,7 +18,7 @@ PY
 
 ## Lines
 
-- Built a trip-planning agent (Python, Claude API, tool use) with [N] YAML
+- Built a trip-planning agent (Python, Gemini API, tool use) with [N] YAML
   evaluation cases that check the tool-call trace, not only the final text.
 - Caught a planted regression where a "harmless" prompt edit stopped the agent
   checking weather: [X] of [A] weather cases went red while the answers still

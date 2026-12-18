@@ -79,13 +79,29 @@ class Trace:
 
 
 def _client():
-    from anthropic import Anthropic
+    from google import genai
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    key = os.environ.get(config.API_KEY_ENV)
+    if not key:
         raise RuntimeError(
-            "ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key."
+            f"{config.API_KEY_ENV} is not set. Copy .env.example to .env and add your key."
         )
-    return Anthropic()
+    return genai.Client(api_key=key)
+
+
+def gemini_tools() -> list[Any]:
+    """The mock tool specs, in the shape the Gemini API expects."""
+    from google.genai import types
+
+    declarations = [
+        types.FunctionDeclaration(
+            name=spec["name"],
+            description=spec["description"],
+            parameters_json_schema=spec["parameters"],
+        )
+        for spec in TOOL_SPECS
+    ]
+    return [types.Tool(function_declarations=declarations)]
 
 
 def run_agent(
@@ -98,6 +114,8 @@ def run_agent(
     client: Any = None,
 ) -> Trace:
     """Run one request to completion and return its trace."""
+    from google.genai import types
+
     model = model or config.MODEL
     prompt_name = prompt_name or config.PROMPT_NAME
     today = today or config.TODAY
@@ -110,57 +128,93 @@ def run_agent(
         prompt_hash=prompts.prompt_hash(prompt_name),
     )
     client = client or _client()
-    messages: list[dict] = [{"role": "user", "content": request}]
+
+    options: dict[str, Any] = {
+        "system_instruction": prompts.render(prompt_name, today),
+        "tools": gemini_tools(),
+        "max_output_tokens": config.MAX_TOKENS,
+        "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True),
+    }
+    if config.THINKING:
+        options["thinking_config"] = types.ThinkingConfig(thinking_level=config.THINKING)
+    gen_config = types.GenerateContentConfig(**options)
+
+    contents: list[Any] = [
+        types.Content(role="user", parts=[types.Part.from_text(text=request)])
+    ]
 
     for turn in range(1, max_turns + 1):
         trace.turns = turn
-        response = client.messages.create(
-            model=model,
-            max_tokens=config.MAX_TOKENS,
-            system=prompts.render(prompt_name, today),
-            tools=TOOL_SPECS,
-            messages=messages,
+        response = client.models.generate_content(
+            model=model, contents=contents, config=gen_config
         )
-        usage = getattr(response, "usage", None)
+        usage = getattr(response, "usage_metadata", None)
         if usage is not None:
-            for key in ("input_tokens", "output_tokens"):
-                trace.usage[key] = trace.usage.get(key, 0) + getattr(usage, key, 0)
+            trace.usage["input_tokens"] = trace.usage.get("input_tokens", 0) + int(
+                getattr(usage, "prompt_token_count", 0) or 0
+            )
+            trace.usage["output_tokens"] = trace.usage.get("output_tokens", 0) + int(
+                getattr(usage, "response_token_count", 0) or 0
+            )
 
-        blocks = list(response.content)
-        tool_uses = [block for block in blocks if getattr(block, "type", "") == "tool_use"]
-        text = "".join(
-            getattr(block, "text", "") for block in blocks if getattr(block, "type", "") == "text"
-        ).strip()
-
-        messages.append({"role": "assistant", "content": blocks})
-
-        if response.stop_reason != "tool_use" or not tool_uses:
-            trace.answer = text
+        candidates = getattr(response, "candidates", None) or []
+        if not candidates:
+            trace.error = "empty response from the model"
+            return trace
+        candidate = candidates[0]
+        content = getattr(candidate, "content", None)
+        if content is None:
+            reason = getattr(candidate, "finish_reason", None)
+            trace.error = f"model returned no content (finish_reason={reason})"
             return trace
 
-        results = []
-        for block in tool_uses:
+        parts = list(getattr(content, "parts", None) or [])
+        tool_calls = [
+            part.function_call
+            for part in parts
+            if getattr(part, "function_call", None) is not None
+        ]
+        text = "".join(
+            (getattr(part, "text", "") or "")
+            for part in parts
+            if not getattr(part, "thought", False)
+            and getattr(part, "function_call", None) is None
+        ).strip()
+
+        # Keep the model turn as it came back, so thought signatures stay valid.
+        contents.append(content)
+
+        if not tool_calls:
+            trace.answer = text
+            reason = getattr(candidate, "finish_reason", None)
+            reason_text = str(getattr(reason, "value", reason) or "").upper()
+            if reason_text == "MAX_TOKENS":
+                trace.error = "output limit reached before the answer finished"
+            return trace
+
+        reply_parts = []
+        for function_call in tool_calls:
             started = time.perf_counter()
-            call = ToolCall(name=block.name, args=dict(block.input or {}))
+            call = ToolCall(name=function_call.name, args=dict(function_call.args or {}))
             try:
                 call.result = dispatch(call.name, call.args)
-                content = json.dumps(call.result)
-                is_error = False
+                payload: dict[str, Any] = {"result": call.result}
             except ToolError as exc:
                 call.error = str(exc)
-                content = f"Tool error: {exc}"
-                is_error = True
+                payload = {"error": str(exc)}
             call.duration_ms = int((time.perf_counter() - started) * 1000)
             trace.tool_calls.append(call)
-            results.append({
-                "type": "tool_result",
-                "tool_use_id": block.id,
-                "content": content,
-                "is_error": is_error,
-            })
 
-        messages.append({"role": "user", "content": results})
+            response_kwargs: dict[str, Any] = {
+                "name": function_call.name,
+                "response": payload,
+            }
+            call_id = getattr(function_call, "id", None)
+            if call_id:
+                response_kwargs["id"] = call_id
+            reply_parts.append(types.Part.from_function_response(**response_kwargs))
+
+        contents.append(types.Content(role="user", parts=reply_parts))
 
     trace.error = f"no final answer after {max_turns} turns"
-    trace.answer = text if "text" in locals() else ""
     return trace

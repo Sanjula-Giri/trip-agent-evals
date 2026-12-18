@@ -1,7 +1,7 @@
 """One parametrized test over every case in cases/.
 
 Each case runs the real agent, grades the trace in three parts, and writes the
-result to SQLite. Without ANTHROPIC_API_KEY the whole file is skipped, so
+result to SQLite. Without GEMINI_API_KEY the whole file is skipped, so
 `pytest` still works offline.
 """
 
@@ -14,15 +14,15 @@ import pytest
 
 from agent import db
 from agent.cases import load_cases
-from agent.config import MODEL, PROMPT_NAME
+from agent.config import API_KEY_ENV, MODEL, PROMPT_NAME
 from agent.grading import grade_case
 from agent.loop import run_agent
 from agent.prompts import prompt_hash
 
 CASES = load_cases()
 pytestmark = pytest.mark.skipif(
-    not os.environ.get("ANTHROPIC_API_KEY"),
-    reason="ANTHROPIC_API_KEY is not set",
+    not os.environ.get(API_KEY_ENV),
+    reason=f"{API_KEY_ENV} is not set",
 )
 
 

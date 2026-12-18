@@ -7,9 +7,14 @@ The suite grades the **tool-call trace** (which tools ran, in what order, with
 what arguments), not only the final text. That matters because a broken agent
 still writes a confident itinerary.
 
-- Python, Claude API (tool use), pytest, SQLite, Promptfoo
+- Python, Gemini API (tool use), pytest, SQLite, Promptfoo
 - 80 YAML cases in 6 groups
 - One command per run, one SQLite row per attempt
+
+This build uses the Gemini API instead of the Claude API from the roadmap,
+because that is the key available here. The default is `gemini-3.8-flash` and
+the smaller model is `gemini-3.5-flash-lite`. Model IDs change over time; set
+`TRIP_MODEL` to a current model from the Gemini API docs if a default is retired.
 
 ---
 
@@ -36,7 +41,7 @@ answer with one tool skipped, and it is graded as a failure.
                     v
         +-------------------------+
         |   agent/loop.py         |
-        |   Claude tool-use loop  |
+        |   Gemini tool-use loop  |
         |   agent/prompts.py      |
         +------------+------------+
                      | tool_use blocks
@@ -74,7 +79,7 @@ A red case means the agent changed, not the outside world.
 
 ```bash
 ./run.sh setup                 # .venv + requirements + .env from .env.example
-# put your key in .env:  ANTHROPIC_API_KEY=sk-ant-...
+# put your key in .env:  GEMINI_API_KEY=...  (free key: https://aistudio.google.com/apikey)
 ./run.sh validate              # 80 cases, fixtures, no API calls
 ./run.sh baseline              # run the suite, mark it as the baseline
 ./run.sh web                   # http://127.0.0.1:8000
@@ -137,7 +142,7 @@ deterministic. Override it with `TRIP_TODAY=YYYY-MM-DD`.
 | `answer_must` | substrings or numbers the answer must contain |
 | `answer_must_any` | at least one of these must appear (used for "nothing found") |
 | `answer_must_not` | substrings that would mean an invented result |
-| `answer_rubric` | a short rubric for a small Claude grader |
+| `answer_rubric` | a short rubric for a small Gemini grader |
 
 Each case is scored in three parts, then `passed = tools_ok and args_ok and
 answer_ok`. Arguments match case-insensitively, compare numbers numerically,
@@ -156,7 +161,7 @@ and accept airport codes (`SFO` = `San Francisco`).
 | `./run.sh flakiness` | 5 attempts per case, then writes the report |
 | `./run.sh compare baseline latest` | regressed, fixed and per-group totals |
 | `./run.sh shorter-prompt` | comparison run with the shorter system prompt |
-| `./run.sh smaller-model` | comparison run on `claude-haiku-4-5` |
+| `./run.sh smaller-model` | comparison run on `gemini-3.5-flash-lite` |
 | `./run.sh planted-bug` | run with the weather instruction removed |
 | `./run.sh promptfoo` | export cases and open the promptfoo eval |
 | `./run.sh web` | chat page with the live trace |
@@ -164,7 +169,7 @@ and accept airport codes (`SFO` = `San Francisco`).
 Model and prompt are environment variables, not code edits:
 
 ```bash
-TRIP_MODEL=claude-haiku-4-5 TRIP_PROMPT=short ./run.sh suite --label "small model + short prompt"
+TRIP_MODEL=gemini-3.5-flash-lite TRIP_PROMPT=short ./run.sh suite --label "small model + short prompt"
 ```
 
 ---
@@ -287,5 +292,6 @@ planted bug is visible in the UI too.
 - The judge is a small model and is used only for the refusal cases, where a
   code check cannot tell "asks a good question" from "asks nothing".
 - Cost is roughly one short tool-use conversation per case; a 5-attempt run is
-  400 conversations.
+  400 conversations. On the Gemini free tier, check your daily request limit
+  first, or run the attempts in batches.
 

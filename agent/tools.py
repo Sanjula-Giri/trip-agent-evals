@@ -32,7 +32,7 @@ TOOL_SPECS: list[dict[str, Any]] = [
             "Search mock flight inventory for one leg. Returns the flights on "
             "that route and date, cheapest first. An empty list means no flights."
         ),
-        "input_schema": {
+        "parameters": {
             "type": "object",
             "properties": {
                 "origin": {"type": "string", "description": "Departure city or airport code"},
@@ -49,12 +49,12 @@ TOOL_SPECS: list[dict[str, Any]] = [
             "or below max_price per night, cheapest first. An empty list means "
             "no hotel matches."
         ),
-        "input_schema": {
+        "parameters": {
             "type": "object",
             "properties": {
                 "city": {"type": "string"},
                 "check_in": {"type": "string", "description": "Check-in date, YYYY-MM-DD"},
-                "nights": {"type": "integer", "minimum": 1},
+                "nights": {"type": "integer", "description": "Number of nights, at least 1"},
                 "max_price": {"type": "integer", "description": "Nightly limit in US dollars"},
             },
             "required": ["city", "check_in", "nights", "max_price"],
@@ -66,7 +66,7 @@ TOOL_SPECS: list[dict[str, Any]] = [
             "Get the mock forecast for a city on one date. Returns null when "
             "there is no forecast."
         ),
-        "input_schema": {
+        "parameters": {
             "type": "object",
             "properties": {
                 "city": {"type": "string"},

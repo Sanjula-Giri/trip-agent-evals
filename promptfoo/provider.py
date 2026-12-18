@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from agent.cases import load_cases  # noqa: E402
+from agent.config import API_KEY_ENV  # noqa: E402
 from agent.grading import grade_case  # noqa: E402
 from agent.loop import run_agent  # noqa: E402
 
@@ -22,8 +23,8 @@ def call_api(prompt, options, context):  # noqa: ARG001
     case = CASES.get(case_id)
     if case is None:
         return {"error": f"unknown case_id {case_id!r}"}
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return {"error": "ANTHROPIC_API_KEY is not set"}
+    if not os.environ.get(API_KEY_ENV):
+        return {"error": f"{API_KEY_ENV} is not set"}
 
     trace = run_agent(case["request"])
     result = grade_case(case, trace)

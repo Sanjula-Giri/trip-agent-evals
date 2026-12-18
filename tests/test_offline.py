@@ -190,7 +190,7 @@ def test_case_result_needs_all_three_checks():
 
 
 def test_loop_records_trace_and_saves(tmp_path, monkeypatch):
-    """The loop and the database, with a fake Anthropic client."""
+    """The loop and the database, with a fake Gemini client."""
     from types import SimpleNamespace
 
     import agent.config as config
@@ -200,24 +200,41 @@ def test_loop_records_trace_and_saves(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", tmp_path / "results.db")
     db.connect().close()
 
-    class FakeMessages:
+    class FakeModels:
         def __init__(self):
             self.calls = 0
 
-        def create(self, **kwargs):
+        def generate_content(self, **kwargs):
             self.calls += 1
-            usage = SimpleNamespace(input_tokens=10, output_tokens=5)
+            usage = SimpleNamespace(prompt_token_count=10, response_token_count=5)
             if self.calls == 1:
-                block = SimpleNamespace(
-                    type="tool_use", id="tu1", name="get_weather",
-                    input={"city": "Austin", "date": "2026-12-16"},
+                assert kwargs["contents"][-1].role == "user"
+                function_call = SimpleNamespace(
+                    name="get_weather", args={"city": "Austin", "date": "2026-12-16"},
+                    id=None,
                 )
-                return SimpleNamespace(content=[block], stop_reason="tool_use", usage=usage)
-            block = SimpleNamespace(type="text", text="Austin is mild, 68F at the high.")
-            return SimpleNamespace(content=[block], stop_reason="end_turn", usage=usage)
+                part = SimpleNamespace(function_call=function_call, text=None, thought=False)
+                content = SimpleNamespace(role="model", parts=[part])
+                return SimpleNamespace(
+                    candidates=[SimpleNamespace(content=content, finish_reason="STOP")],
+                    usage_metadata=usage,
+                )
+            # The tool result must go back to the model as a function response.
+            sent = kwargs["contents"][-1].parts[0].function_response
+            assert sent.name == "get_weather"
+            assert sent.response["result"]["forecast"]["high_f"] == 68
+            part = SimpleNamespace(
+                function_call=None, text="Austin is mild, 68F at the high.", thought=False
+            )
+            content = SimpleNamespace(role="model", parts=[part])
+            return SimpleNamespace(
+                candidates=[SimpleNamespace(content=content, finish_reason="STOP")],
+                usage_metadata=usage,
+            )
 
-    client = SimpleNamespace(messages=FakeMessages())
+    client = SimpleNamespace(models=FakeModels())
     trace = run_agent("What is the weather in Austin on 2026-12-16?", client=client)
+    assert client.models.calls == 2
 
     assert trace.turns == 2
     assert [call.name for call in trace.tool_calls] == ["get_weather"]
@@ -239,3 +256,14 @@ def test_loop_records_trace_and_saves(tmp_path, monkeypatch):
     assert len(rows) == 1
     assert rows[0]["passed"] == 1
     assert db.baseline_run()["run_id"] == run_id
+
+
+def test_gemini_tool_specs_build():
+    """The tool declarations convert to the Gemini SDK shape without errors."""
+    from agent.loop import gemini_tools
+
+    tool = gemini_tools()[0]
+    names = [decl.name for decl in tool.function_declarations]
+    assert names == ["search_flights", "search_hotels", "get_weather"]
+    schema = tool.function_declarations[1].parameters_json_schema
+    assert schema["required"] == ["city", "check_in", "nights", "max_price"]

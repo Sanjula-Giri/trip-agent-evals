@@ -3,7 +3,7 @@
 Every value can be overridden with an environment variable, so a comparison
 run needs no code change:
 
-    TRIP_MODEL=claude-haiku-4-5 make suite
+    TRIP_MODEL=gemini-3.5-flash-lite make suite
     TRIP_PROMPT=short make suite
 """
 
@@ -34,8 +34,14 @@ _load_env_file()
 # deterministic in tests. Change it per run with TRIP_TODAY=YYYY-MM-DD.
 TODAY = os.environ.get("TRIP_TODAY", "2026-12-10")
 
-MODEL = os.environ.get("TRIP_MODEL", "claude-sonnet-4-6")
-SMALL_MODEL = os.environ.get("TRIP_SMALL_MODEL", "claude-haiku-4-5")
+# The env var that holds the Gemini API key (see .env.example).
+API_KEY_ENV = "GEMINI_API_KEY"
+
+MODEL = os.environ.get("TRIP_MODEL", "gemini-3.8-flash")
+SMALL_MODEL = os.environ.get("TRIP_SMALL_MODEL", "gemini-3.5-flash-lite")
+
+# Gemini thinking level: "low", "medium" or "high". Empty = model default.
+THINKING = os.environ.get("TRIP_THINKING", "low")
 
 PROMPT_NAME = os.environ.get("TRIP_PROMPT", "default")
 

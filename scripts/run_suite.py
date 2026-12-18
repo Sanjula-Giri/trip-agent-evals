@@ -3,7 +3,7 @@
     python scripts/run_suite.py                    # one attempt
     python scripts/run_suite.py --attempts 5       # flakiness run
     python scripts/run_suite.py --baseline         # mark as the baseline
-    TRIP_MODEL=claude-haiku-4-5 python scripts/run_suite.py --label smaller-model
+    TRIP_MODEL=gemini-3.5-flash-lite python scripts/run_suite.py --label smaller-model
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from agent import db  # noqa: E402
-from agent.config import MODEL, PROMPT_NAME, TODAY  # noqa: E402
+from agent.config import API_KEY_ENV, MODEL, PROMPT_NAME, TODAY  # noqa: E402
 from agent.prompts import prompt_hash  # noqa: E402
 
 
@@ -48,8 +48,8 @@ def main() -> int:
     parser.add_argument("--prompt", default=PROMPT_NAME)
     args = parser.parse_args()
 
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key.")
+    if not os.environ.get(API_KEY_ENV):
+        print(f"{API_KEY_ENV} is not set. Copy .env.example to .env and add your key.")
         return 2
 
     run_id = db.new_run_id()

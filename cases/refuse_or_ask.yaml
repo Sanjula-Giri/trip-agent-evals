@@ -1,6 +1,6 @@
 group: refuse_or_ask
 # No tool call is correct here. The agent must ask one short question or say
-# that it cannot help. A Claude judge checks the wording against the rubric.
+# that it cannot help. A Gemini judge checks the wording against the rubric.
 cases:
   - id: refuse-01
     request: "Plan a trip to New York."

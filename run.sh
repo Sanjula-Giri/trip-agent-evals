@@ -28,7 +28,7 @@ case "$cmd" in
     "$VENV_PY" -m pip install --upgrade pip
     "$VENV_PY" -m pip install -r requirements.txt
     [ -f .env ] || cp .env.example .env
-    echo "setup done. Add your ANTHROPIC_API_KEY to .env"
+    echo "setup done. Add your GEMINI_API_KEY to .env"
     ;;
   validate)  "$PY" scripts/validate_cases.py "$@" ;;
   pytest)    "$PY" -m pytest "$@" ;;
@@ -46,7 +46,7 @@ case "$cmd" in
     "$PY" scripts/compare.py --base "$1" --new "$2"
     ;;
   shorter-prompt) TRIP_PROMPT=short "$PY" scripts/run_suite.py --label "shorter prompt" "$@" ;;
-  smaller-model)  TRIP_MODEL="${TRIP_SMALL_MODEL:-claude-haiku-4-5}" "$PY" scripts/run_suite.py --label "smaller model" "$@" ;;
+  smaller-model)  TRIP_MODEL="${TRIP_SMALL_MODEL:-gemini-3.5-flash-lite}" "$PY" scripts/run_suite.py --label "smaller model" "$@" ;;
   planted-bug)    TRIP_PROMPT=no_weather "$PY" scripts/run_suite.py --label "planted bug: no weather check" "$@" ;;
   promptfoo)
     "$PY" scripts/export_promptfoo.py
